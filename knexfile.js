@@ -18,15 +18,14 @@ export default {
     }
   },
   production: {
-    client: "sqlite3",
+    client: "pg",
     connection: {
-      filename: "./database.sqlite"
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false }
     },
-    useNullAsDefault: true,
     pool: {
-      afterCreate: (conn, cb) => {
-        conn.run("PRAGMA foreign_keys = ON", cb);
-      }
+      min: 2,
+      max: 10
     },
     migrations: {
       directory: "./migrations"

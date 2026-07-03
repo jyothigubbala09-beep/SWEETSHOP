@@ -8,7 +8,7 @@
     "start": "node server.js",
     "dev": "node server.js",
     "prebuild": "npm install --prefix frontend",
-    "build": "npm run build --prefix frontend",
+    "build": "node src/db/migrate-prod.js && npm run build --prefix frontend",
     "test": "node test-api.js",
     "db:init": "node src/db/init-db.js"
   },
@@ -19,6 +19,7 @@
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.1.1",
+    "pg": "^8.11.5",
     "sqlite3": "^5.1.7",
     "zod": "^3.23.8"
   }
