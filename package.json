@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "prebuild": "npm install --prefix frontend",
     "build": "npm run build --prefix frontend",
     "test": "node test-api.js",
     "db:init": "node src/db/init-db.js"
