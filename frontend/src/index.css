@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+html {
+  font-size: 17.5px;
+}
+
+@theme {
+  --color-royal-purple: #3C0A3B;
+  --color-warm-gold: #DDB743;
+  --color-beige-gold: #F4EFE3;
+  --color-light-gold: #EADBB6;
+
+  --font-serif: "Playfair Display", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-kannada: "Noto Sans Kannada", sans-serif;
+}
+
+@utility gold-glow-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    box-shadow: 0 0 15px rgba(221, 183, 67, 0.4);
+    border-color: #DDB743;
+    transform: translateY(-2px);
+  }
+}
+
+@utility gold-text-gradient {
+  background: linear-gradient(135deg, #DDB743 0%, #F5E5C9 50%, #DDB743 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility gold-button-gradient {
+  background: linear-gradient(135deg, #DDB743 0%, #F0D37B 100%);
+  transition: all 0.3s ease;
+  &:hover {
+    background: linear-gradient(135deg, #F0D37B 0%, #DDB743 100%);
+    box-shadow: 0 4px 20px rgba(221, 183, 67, 0.3);
+  }
+}
+
+body {
+  background-color: #3C0A3B;
+  color: #FFFFFF;
+  font-family: sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Repeating SVG gold cross/plus pattern background */
+  background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 14h2v10h10v2H26v10h-2V26H14v-2h10V14z' fill='%23DDB743' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+}

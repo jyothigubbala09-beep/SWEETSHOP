@@ -1,0 +1,21 @@
+# Tasks - Checkout & Razorpay Connection
+
+- [x] Reconfigure Database Schema
+  - [x] Edit `migrations/20260630_init_schema.js` to define `users`, `products`, `orders`, `order_items`, `payments`, and `notifications` tables
+  - [x] Update `seeds/01_products.js` to insert demo user records
+  - [x] Execute `node src/db/init-db.js` to build fresh SQLite files
+- [x] Upgrade Backend REST API Handlers
+  - [x] Update order controller `createOrder` to receive paymentMethod and return Razorpay keys
+  - [x] Add `verifyRazorpayPayment` in `src/controllers/order.controller.js` to record paid states and add alerts to notifications database
+  - [x] Add `getNotifications` endpoint mapping
+- [x] Develop Storefront Cart, Checkout & Razorpay Simulator
+  - [x] Add Payment Method selectors in the public Checkout Modal
+  - [x] Create a Mock Razorpay Checkout dialog inside `App.jsx`
+  - [x] Add "Retry Payment" options in My Orders for Pending/Failed transactions
+- [x] Update Admin Dashboard Panels
+  - [x] Add dashboard stats counters (Total, Pending, Completed, Revenue)
+  - [x] Connect notifications center panel to dynamically poll and fetch warnings from the database
+  - [x] Add manual payment status editor dropdown
+- [x] Verification & Testing
+  - [x] Recompile frontend assets (`npm run build`)
+  - [x] Confirm end-to-end checkout and payment updates
